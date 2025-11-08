@@ -1,0 +1,13 @@
+*.pyc
+__pycache__/
+.env
+.venv/
+staticfiles/
+.idea/
+db.sqlite3
+stuff/
+fixtures/
+mediafiles/
+build/
+dist/
+docker_manager.py

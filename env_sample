@@ -1,0 +1,35 @@
+# DJANGO SETTINGS
+
+SECRET_KEY=
+DEBUG=
+ALLOWED_HOSTS=
+
+# --------------------------------------------------------------------------------------------------
+AUTHENTICATION_API_KEY=
+
+# Habilitar o uso do banco de dados
+DATABASE_ENABLED=
+
+# Escolher o provedor do banco de dados: postgresql ou mysql
+DATABASE_PROVIDER=
+
+# URI de conexão com o banco de dados
+DATABASE_CONNECTION_URI=
+
+# Nome do cliente para a conexão do banco de dados
+DATABASE_CONNECTION_CLIENT_NAME=
+
+
+# Habilitar o cache Redis
+CACHE_REDIS_ENABLED=
+
+# URI de conexão com o Redis
+CACHE_REDIS_URI=
+
+# Prefixo para diferenciar os dados de diferentes instalações que utilizam o mesmo Redis
+CACHE_REDIS_PREFIX_KEY=
+
+# Habilitar o cache local
+CACHE_LOCAL_ENABLED=
+
+WHATSAPP_INSTANCE=

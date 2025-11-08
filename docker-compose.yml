@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+
+  evolution-api:
+    image: evoapicloud/evolution-api:v2.3.6
+    restart: always
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - evolution_instances:/evolution/instances
+    networks:
+      - evolution-net
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16
+    command:
+      - postgres
+      - -c
+      - max_connections=1000
+    networks:
+      - evolution-net
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=evolution
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+
+
+  redis:
+    image: redis:latest
+    networks:
+      - evolution-net
+    container_name: redis
+    command: redis-server --port 6379 --appendonly yes
+    volumes:
+      - evolution_redis:/data
+    ports:
+      - 6379:6379
+
+
+  web:
+    build: .
+    container_name: django_app
+    volumes:
+      - .:/app
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DJANGO_SETTINGS_MODULE=dj_project.settings
+    restart: unless-stopped
+    depends_on:
+      - evolution-api
+    networks:
+      - evolution-net
+
+volumes:
+  postgres_data:
+  evolution_redis:
+  evolution_instances:
+
+networks:
+  evolution-net:
+    name: evolution-net
+    driver: bridge
